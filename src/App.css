@@ -1,0 +1,101 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #faf7f2;
+  color: #38271e;
+}
+
+/* Main App */
+.app {
+  min-height: 100vh;
+}
+
+/* Navigation Bar */
+.navbar {
+  width: 100%;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Cafe Logo */
+.navbar h2 {
+  color: #754326;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* Navigation Links */
+.navbar div {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #49352b;
+  font-size: 15px;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+.navbar a:hover {
+  color: #b87545;
+}
+
+/* Cart Link */
+.navbar a:last-child {
+  background: #754326;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 25px;
+}
+
+.navbar a:last-child:hover {
+  background: #a9683e;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 18px;
+    padding: 18px;
+  }
+
+  .navbar div {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .navbar h2 {
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 450px) {
+  .navbar div {
+    gap: 12px;
+  }
+
+  .navbar a {
+    font-size: 13px;
+  }
+}

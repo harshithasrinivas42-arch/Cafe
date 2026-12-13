@@ -1,0 +1,114 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.veg-page {
+  min-height: 100vh;
+  background: #fffaf5;
+  padding-bottom: 40px;
+  font-family: Arial, sans-serif;
+}
+
+.veg-header {
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #315b35, #78a65a);
+  color: white;
+}
+
+.veg-header h1 {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.veg-header h2 {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.veg-header p {
+  font-size: 16px;
+}
+
+.food-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  padding: 40px 5%;
+}
+
+.food-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+  transition: 0.3s ease;
+}
+
+.food-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.food-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.food-details {
+  padding: 18px;
+  text-align: center;
+}
+
+.food-details h3 {
+  font-size: 19px;
+  color: #315b35;
+  margin-bottom: 12px;
+}
+
+.food-price {
+  font-size: 20px;
+  font-weight: bold;
+  color: #b56b2c;
+  margin-bottom: 15px;
+}
+
+.food-details button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #386b3d;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.food-details button:hover {
+  background: #244a29;
+}
+
+@media (max-width: 1000px) {
+  .food-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .food-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 450px) {
+  .food-container {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,120 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.desserts {
+  min-height: 100vh;
+  background: #fff8f5;
+  padding-bottom: 40px;
+  font-family: Arial, sans-serif;
+}
+
+/* Header */
+.dessert-header {
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #783c52, #d68a9d);
+  color: white;
+}
+
+.dessert-header h1 {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.dessert-header h2 {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.dessert-header p {
+  font-size: 16px;
+}
+
+/* Dessert Cards */
+.dessert-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  padding: 40px 5%;
+}
+
+.dessert-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+  transition: 0.3s ease;
+}
+
+.dessert-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.dessert-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Dessert Details */
+.dessert-details {
+  padding: 18px;
+  text-align: center;
+}
+
+.dessert-details h3 {
+  font-size: 19px;
+  color: #783c52;
+  margin-bottom: 12px;
+}
+
+.dessert-details p {
+  font-size: 20px;
+  font-weight: bold;
+  color: #d16b85;
+  margin-bottom: 15px;
+}
+
+/* Add to Cart Button */
+.dessert-details button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #a64d69;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.dessert-details button:hover {
+  background: #783348;
+}
+
+/* Responsive Design */
+@media (max-width: 1000px) {
+  .dessert-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .dessert-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 450px) {
+  .dessert-container {
+    grid-template-columns: 1fr;
+  }
+}
+
