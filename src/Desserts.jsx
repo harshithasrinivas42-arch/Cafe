@@ -1,13 +1,24 @@
 
 import React from "react";
+
+// Import CSS file for Desserts page styling
 import "./Desserts.css";
+
+// Import useDispatch to send actions to Redux store
 import { useDispatch } from "react-redux";
+
+// Import addToCart action from CartSlice
 import { addToCart } from "./CartSlice";
+
+// Import CSS for toast notifications
 import 'react-toastify/dist/ReactToastify.css';
+
+// Import toast and ToastContainer for success messages
 import { toast, ToastContainer } from "react-toastify";
 
 function Desserts() {
 
+  // Array containing all dessert names, prices and images
   const dessertItems = [
     { name: "Chocolate Cake", price: "₹120", image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700" },
     { name: "Ice Cream", price: "₹80", image: "https://images.unsplash.com/photo-1501446529957-6226bd447c46?w=700" },
@@ -31,31 +42,56 @@ function Desserts() {
     { name: "Chocolate Pastry", price: "₹110", image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=700" }
   ];
 
+  // useDispatch is used to send actions to Redux store
   const dispatch = useDispatch();
 
   return (
+
+    // Main container for Desserts page
     <div className="desserts">
-       <ToastContainer position="bottom-center" autoClose={2000} />
-    <h1>our Desserts Menu</h1>
+
+      {/* Displays success notification at bottom center */}
+      <ToastContainer position="bottom-center" autoClose={2000} />
+
+      {/* Heading of the Desserts menu */}
+      <h1>our Desserts Menu</h1>
+
+      {/* Header section for desserts */}
       <div className="dessert-header">
       </div>
 
+      {/* Container to display all dessert cards */}
       <div className="dessert-container">
 
+        {/* map() displays each dessert item one by one */}
         {dessertItems.map((item, index) => (
+
+          // Creates a separate card for each dessert
           <div className="dessert-card" key={index}>
 
+            {/* Displays dessert image */}
             <img src={item.image} alt={item.name} />
 
+            {/* Displays dessert name and price */}
             <div className="dessert-details">
               <h3>{item.name}</h3>
               <p>{item.price}</p>
 
             </div>
-              <button onClick={() => {dispatch(addToCart(item));
-                                       toast.success(`${item.name} added to cart successfully!`);}}>  
-                             Add to Cart
-                           </button>
+
+            {/* Button to add selected dessert to cart */}
+            <button onClick={() => {
+
+              // Sends selected dessert item to Redux cart
+              dispatch(addToCart(item));
+
+              // Displays success message after adding dessert
+              toast.success(`${item.name} added to cart successfully!`);
+
+            }}>
+              Add to Cart
+            </button>
+
           </div>
         ))}
 
@@ -64,5 +100,5 @@ function Desserts() {
   );
 }
 
+// Export Desserts component to use in other files
 export default Desserts;
-

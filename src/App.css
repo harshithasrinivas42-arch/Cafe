@@ -99,3 +99,25 @@ body {
     font-size: 13px;
   }
 }
+
+.navbar button {
+  background-color: #8b5e3c;
+  color: white;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 12px;
+  transition: 0.3s ease;
+}
+
+.navbar button:hover {
+  background-color: #59351f;
+  transform: scale(1.05);
+}
+
+.navbar button:active {
+  transform: scale(0.97);
+}

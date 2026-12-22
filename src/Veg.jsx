@@ -1,14 +1,25 @@
 
 import React from "react";
+
+// Import CSS file for styling
 import "./Veg.css";
+
+// Import useDispatch to send actions to Redux
 import { useDispatch } from "react-redux";
+
+// Import addToCart action from CartSlice
 import { addToCart } from "./CartSlice";
+
+// Import ToastContainer and toast for success messages
 import { ToastContainer } from "react-toastify";
 import { toast } from "react-toastify";
+
+// Import CSS for toast notifications
 import "react-toastify/dist/ReactToastify.css";
 
 function Veg() {
 
+  // Array containing all vegetarian food items
   const vegItems = [
     { name: "Veg Burger", price: "₹99", image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700" },
     { name: "Veg Pizza", price: "₹199", image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700" },
@@ -32,28 +43,49 @@ function Veg() {
     { name: "Mushroom Curry", price: "₹170", image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=700" }
   ];
 
+  // useDispatch is used to send actions to Redux store
   const dispatch = useDispatch();
 
   return (
     
     <div className="veg-page">
-    <ToastContainer position="bottom-center" autoClose={2000} />
+
+      {/* Displays success messages when food is added to cart */}
+      <ToastContainer position="bottom-center" autoClose={2000} />
+
+      {/* Main heading of the vegetarian menu */}
       <h1>OuR VEG MeNu</h1>
+
+      {/* Container to display all food cards */}
       <div className="food-container">
 
+        {/* map() displays each food item one by one */}
         {vegItems.map((item, index) => (
+
+          // Creates one card for each food item
           <div className="food-card" key={index}>
 
+            {/* Displays food image */}
             <img src={item.image} alt={item.name} />
 
+            {/* Displays food name and price */}
             <div className="food-details">
               <h3>{item.name}</h3>
               <p className="food-price">{item.price}</p>
             </div>
-            <button onClick={() => {dispatch(addToCart(item));
-							toast.success(`${item.name} added to cart successfully!`);}}>  
-		Add to Cart
-	</button>
+
+            {/* Button to add food item to cart */}
+            <button onClick={() => {
+
+              // Sends selected food item to Redux cart
+              dispatch(addToCart(item));
+
+              // Displays success message
+              toast.success(`${item.name} added to cart successfully!`);
+
+            }}>  
+              Add to Cart
+            </button>
 
           </div>
        )) }
@@ -62,4 +94,5 @@ function Veg() {
   );
 }
 
+// Export Veg component so it can be used in other files
 export default Veg;

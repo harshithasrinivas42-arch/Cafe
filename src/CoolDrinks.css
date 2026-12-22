@@ -1,0 +1,95 @@
+
+.cooldrinks {
+  min-height: 100vh;
+  padding: 30px 40px;
+  background-color: #fff5e6;
+  text-align: center;
+}
+
+.cooldrinks h1 {
+  font-size: 35px;
+  color: #704326;
+  margin-bottom: 35px;
+  font-family: Georgia, serif;
+}
+
+.cooldrink-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  max-width: 1400px;
+  margin: auto;
+}
+
+.cooldrink-card {
+  background-color: #fffdf8;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  border: 1px solid #ead9c2;
+  padding-bottom: 20px;
+  transition: 0.3s;
+}
+
+.cooldrink-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.cooldrink-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.cooldrink-details {
+  padding: 15px;
+}
+
+.cooldrink-details h3 {
+  font-size: 19px;
+  color: #59351f;
+  margin-bottom: 10px;
+}
+
+.cooldrink-details p {
+  font-size: 20px;
+  font-weight: bold;
+  color: #a66a32;
+  margin-bottom: 15px;
+}
+
+.cooldrink-card button {
+  background-color: #8b5e3c;
+  color: white;
+  border: none;
+  padding: 11px 25px;
+  border-radius: 7px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.cooldrink-card button:hover {
+  background-color: #59351f;
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+  .cooldrink-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .cooldrink-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 450px) {
+  .cooldrink-container {
+    grid-template-columns: 1fr;
+  }
+}

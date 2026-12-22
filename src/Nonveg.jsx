@@ -1,14 +1,25 @@
 
 import React from "react";
+
+// Import CSS file for styling
 import "./Nonveg.css";
+
+// Import useDispatch to send actions to Redux store
 import { useDispatch } from "react-redux";
+
+// Import addToCart action from CartSlice
 import { addToCart } from "./CartSlice";
+
+// Import Toastify CSS for notification styling
 import "react-toastify/dist/ReactToastify.css";
+
+// Import ToastContainer and toast for success messages
 import { ToastContainer } from "react-toastify";
 import { toast } from "react-toastify";
 
 function Nonveg() {
 
+  // Array containing all non-vegetarian food items
   const nonvegItems = [
     { name: "Chicken Biryani", price: "₹199", image: "https://images.unsplash.com/photo-1563379091339-03246963d96c?w=700" },
     { name: "Chicken Burger", price: "₹149", image: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=700" },
@@ -32,27 +43,50 @@ function Nonveg() {
     { name: "Tandoori Chicken", price: "₹299", image: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=700" }
   ];
 
+  // useDispatch is used to send actions to Redux
   const dispatch = useDispatch();
 
   return (
+
+    // Main container for Nonveg page
     <div className="nonveg">
+
+      {/* Displays success notification at the bottom center */}
       <ToastContainer position="bottom-center" autoClose={2000} />
+
+      {/* Heading of the non-vegetarian menu */}
       <h1>our NONVEG menu</h1>
+
+      {/* Container to display all nonveg food cards */}
       <div className="nonveg-container">
-        
+
+        {/* map() displays each food item one by one */}
         {nonvegItems.map((item, index) => (
+
+          // Creates a separate card for each food item
           <div className="nonveg-card" key={index}>
 
+            {/* Displays food image */}
             <img src={item.image} alt={item.name} />
 
+            {/* Displays food name and price */}
             <div className="nonveg-details">
               <h3>{item.name}</h3>
               <p>{item.price}</p>
             </div>
-            <button onClick={() => {dispatch(addToCart(item));
-                          toast.success(`${item.name} added to cart successfully!`);}}>  
-                Add to Cart
-              </button>
+
+            {/* Button to add selected food item to cart */}
+            <button onClick={() => {
+
+              // Sends selected food item to Redux cart
+              dispatch(addToCart(item));
+
+              // Displays success message after adding item
+              toast.success(`${item.name} added to cart successfully!`);
+
+            }}>
+              Add to Cart
+            </button>
 
           </div>
         ))}
@@ -62,5 +96,5 @@ function Nonveg() {
   );
 }
 
+// Export Nonveg component to use in other files
 export default Nonveg;
-
