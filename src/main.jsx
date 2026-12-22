@@ -15,7 +15,7 @@ import App from "./App.jsx";
 import { Provider } from "react-redux";
 
 // Import Redux store
-import store from "./Store.js";
+import store from "./store.js";
 
 // Find root element in index.html and render React application
 createRoot(document.getElementById("root")).render(
